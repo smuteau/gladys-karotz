@@ -420,9 +420,8 @@ async function runAction(ctx, rabbit, actionKey) {
 // A refused command is an answer for the person in front of the dashboard,
 // not a crash: the toast says why (asleep, unreachable...).
 async function action(ctx, { actionKey, settings }) {
-  const rabbit = ctx.findRabbit(settings?.rabbit);
   try {
-    return await runAction(ctx, rabbit, actionKey);
+    return await runAction(ctx, ctx.findRabbit(settings?.rabbit), actionKey);
   } catch (err) {
     if (err.kind) {
       return commands.describeError(err);

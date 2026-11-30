@@ -16,6 +16,14 @@ the notes of the version's GitHub Release.
   until the rabbit is done, instead of stopping when the message shows, one
   second after the click. A click on it meanwhile sends nothing more.
 
+### Fixed
+
+- Identify, Restart and the widget buttons showed "Unknown rabbit:
+  ext:..." for a rabbit that had not answered since the integration started
+  (it is known by the MAC of its first answer). They now say so in the
+  language of the user, and ask to check that it is on and on the network; a
+  rabbit removed from "Rabbit addresses" gets its own message.
+
 ## [1.1.0] - 2026-11-23
 
 ### Changed

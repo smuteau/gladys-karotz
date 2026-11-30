@@ -434,6 +434,20 @@ export const identify = oneAtATime(async (ctx, rabbit) => {
 /** Bilingual, user-facing reading of a failure (toasts, action messages). */
 export function describeError(err) {
   switch (err?.kind) {
+    case ERROR_KINDS.NOT_SEEN_YET:
+      return {
+        en: 'The rabbit has not answered since the integration started: check that it is on and on the network, then try again.',
+        fr: "Le lapin n'a pas encore répondu depuis le démarrage de l'intégration : vérifiez qu'il est allumé et connecté au réseau, puis réessayez.",
+        de: 'Der Hase hat seit dem Start der Integration noch nicht geantwortet: Prüfen Sie, ob er eingeschaltet und im Netzwerk ist, und versuchen Sie es erneut.',
+        es: 'El conejo no ha respondido desde que se inició la integración: compruebe que está encendido y conectado a la red, y vuelva a intentarlo.',
+      };
+    case ERROR_KINDS.NOT_CONFIGURED:
+      return {
+        en: 'This rabbit is no longer in "Rabbit addresses": add its address back and save.',
+        fr: "Ce lapin n'est plus dans « Adresses des lapins » : ajoutez de nouveau son adresse et enregistrez.",
+        de: 'Dieser Hase steht nicht mehr in „Adressen der Hasen“: Tragen Sie seine Adresse wieder ein und speichern Sie.',
+        es: 'Este conejo ya no está en «Direcciones de los conejos»: vuelva a añadir su dirección y guarde.',
+      };
     case ERROR_KINDS.SLEEPING:
       return {
         en: 'The rabbit is sleeping: wake it up first.',

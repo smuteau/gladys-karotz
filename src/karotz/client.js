@@ -46,6 +46,11 @@ export const ERROR_KINDS = {
   NO_HTTPS_VOICE: 'no_https_voice',
   NOT_SUPPORTED: 'not_supported',
   REFUSED: 'refused',
+  // A rabbit is known by its MAC, read from its first answer: one that has not
+  // answered since the integration started cannot be found yet.
+  NOT_SEEN_YET: 'not_seen_yet',
+  // A rabbit that is no longer in the configuration.
+  NOT_CONFIGURED: 'not_configured',
 };
 
 // The user name of LapinLibre's web page, fixed by its httpd configuration.

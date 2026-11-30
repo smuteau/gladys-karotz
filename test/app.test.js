@@ -928,6 +928,22 @@ test('configuration buttons fail (red) with a message in the language of the use
   await failure('test_connection', {}, /pas de réponse/);
   await failure('reboot', { rabbit: RABBIT }, /The rabbit does not answer/);
 
+  // A rabbit is known by the MAC of its first answer: before it, a clear
+  // message instead of "Unknown rabbit: ext:...".
+  ctx.rabbits[0].id = null;
+  await failure('identify', { rabbit: RABBIT }, /pas encore répondu depuis le démarrage/);
+  await failure('reboot', { rabbit: RABBIT }, /not answered since the integration started/);
+  const toast = await gladys.fake.widgetAction(
+    'karotz',
+    'wake',
+    {},
+    { settings: { rabbit: RABBIT }, values: {} },
+  );
+  assert.match(JSON.stringify(toast.data), /pas encore répondu/);
+
+  // A rabbit no longer in the configuration.
   ctx.rabbits = [];
+  await failure('identify', { rabbit: RABBIT }, /n'est plus dans « Adresses des lapins »/);
+
   await failure('test_connection', {}, /Enter the address/);
 });

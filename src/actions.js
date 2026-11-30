@@ -304,9 +304,8 @@ export const ACTIONS = {
   },
 
   async identify(ctx, fields) {
-    const rabbit = ctx.findRabbit(fields.rabbit);
     try {
-      await commands.identify(ctx, rabbit);
+      await commands.identify(ctx, ctx.findRabbit(fields.rabbit));
     } catch (err) {
       fail(commands.describeError(err));
     }
@@ -319,9 +318,8 @@ export const ACTIONS = {
   },
 
   async reboot(ctx, fields) {
-    const rabbit = ctx.findRabbit(fields.rabbit);
     try {
-      await commands.reboot(ctx, rabbit);
+      await commands.reboot(ctx, ctx.findRabbit(fields.rabbit));
     } catch (err) {
       fail(commands.describeError(err));
     }

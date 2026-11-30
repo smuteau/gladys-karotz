@@ -12,7 +12,7 @@ import { ACTIONS } from './actions.js';
 import * as commands from './commands.js';
 import { normalizeConfig } from './config.js';
 import { FEATURES, buildDevices, buildStates, featureKey, findRabbitByDevice } from './devices.js';
-import { ERROR_KINDS, createKarotzClient } from './karotz/client.js';
+import { ERROR_KINDS, KarotzError, createKarotzClient } from './karotz/client.js';
 import { rabbitFetch } from './karotz/http.js';
 import { createMemory } from './memory.js';
 import { createRabbit, readRabbit } from './rabbits.js';
@@ -83,7 +83,17 @@ export function createApp(gladys, options = {}) {
       const known = ctx.rabbits.filter((rabbit) => rabbit.id !== null);
       const rabbit = externalId ? findRabbitByDevice(gladys, known, externalId) : known[0];
       if (!rabbit && !optional) {
-        throw new Error(externalId ? `Unknown rabbit: ${externalId}` : 'No rabbit configured');
+        const silent = ctx.rabbits.filter((candidate) => candidate.id === null);
+        if (silent.length > 0) {
+          throw new KarotzError(
+            ERROR_KINDS.NOT_SEEN_YET,
+            `No answer yet from ${silent.map((candidate) => candidate.host).join(', ')}`,
+          );
+        }
+        throw new KarotzError(
+          ERROR_KINDS.NOT_CONFIGURED,
+          externalId ? `Unknown rabbit: ${externalId}` : 'No rabbit configured',
+        );
       }
       return rabbit;
     },
