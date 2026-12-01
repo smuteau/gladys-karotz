@@ -220,7 +220,8 @@ qu'il soit réveillé.
   **Suivante**, **Prendre une photo** (elle s'affiche aussitôt) et **Effacer les
   photos**.
 
-Avec plusieurs lapins, choisissez lequel afficher dans les réglages du widget.
+Choisissez le lapin à afficher dans les réglages du widget : sans choix, le
+widget vous le demande au lieu d'afficher un lapin par défaut.
 
 ## Limites
 

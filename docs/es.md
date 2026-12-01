@@ -215,7 +215,8 @@ la voz, los sonidos, el LED y las orejas esperan a que esté despierto.
   de la más reciente a la más antigua: botones **Anterior** y **Siguiente**,
   **Tomar una foto** (se muestra al momento) y **Borrar las fotos**.
 
-Con varios conejos, elija cuál mostrar en los ajustes del widget.
+Elija el conejo que se muestra en los ajustes del widget: sin elección, el
+widget se lo pide en lugar de mostrar un conejo por defecto.
 
 ## Límites
 

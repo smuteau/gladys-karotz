@@ -179,7 +179,10 @@ test('a failed synthesis says so, even for a sentence the rabbit cached', async 
 });
 
 const cardOf = async (gladys) => {
-  const ack = await gladys.fake.widgetGet('karotz', { settings: {}, language: 'fr' });
+  const ack = await gladys.fake.widgetGet('karotz', {
+    settings: { rabbit: RABBIT },
+    language: 'fr',
+  });
   assert.deepEqual(validateWidgetContent(ack.data.content), []);
   return ack.data.content;
 };
@@ -204,7 +207,12 @@ test('waking up from the widget: a toast, and the card keeps its buttons', async
   });
 
   const started = Date.now();
-  const ack = await gladys.fake.widgetAction('karotz', 'wake', {}, { settings: {}, values: {} });
+  const ack = await gladys.fake.widgetAction(
+    'karotz',
+    'wake',
+    {},
+    { settings: { rabbit: RABBIT }, values: {} },
+  );
   assert.ok(Date.now() - started < 150, 'the action does not wait for the rabbit');
   assert.match(JSON.stringify(ack.data), /Le lapin se réveille/);
   const waking = await cardOf(gladys);
@@ -214,7 +222,12 @@ test('waking up from the widget: a toast, and the card keeps its buttons', async
   assert.equal(firstButton(waking).icon, 'loader', 'the button keeps spinning until the end');
 
   // A click on the spinning button sends nothing more to the rabbit.
-  const again = await gladys.fake.widgetAction('karotz', 'wake', {}, { settings: {}, values: {} });
+  const again = await gladys.fake.widgetAction(
+    'karotz',
+    'wake',
+    {},
+    { settings: { rabbit: RABBIT }, values: {} },
+  );
   assert.match(JSON.stringify(again.data), /Le lapin se réveille/);
   assert.equal(karotz.callsTo('wakeup').length, 1);
 
@@ -235,7 +248,12 @@ test('the wake-up toast comes one second after the click, however long the rabbi
   let karotz = createFakeKarotz({ sleeping: true, delays: { wakeup: 400 } });
   let { gladys } = await createTestApp({ karotz, options: { answerAfterMs: 100 } });
   let started = Date.now();
-  let ack = await gladys.fake.widgetAction('karotz', 'wake', {}, { settings: {}, values: {} });
+  let ack = await gladys.fake.widgetAction(
+    'karotz',
+    'wake',
+    {},
+    { settings: { rabbit: RABBIT }, values: {} },
+  );
   let answeredAfter = Date.now() - started;
   assert.match(JSON.stringify(ack.data), /Le lapin se réveille/);
   assert.ok(answeredAfter >= 90 && answeredAfter < 300, `answered after ${answeredAfter} ms`);
@@ -244,7 +262,12 @@ test('the wake-up toast comes one second after the click, however long the rabbi
   karotz = createFakeKarotz({ sleeping: true });
   ({ gladys } = await createTestApp({ karotz, options: { answerAfterMs: 100 } }));
   started = Date.now();
-  ack = await gladys.fake.widgetAction('karotz', 'wake', {}, { settings: {}, values: {} });
+  ack = await gladys.fake.widgetAction(
+    'karotz',
+    'wake',
+    {},
+    { settings: { rabbit: RABBIT }, values: {} },
+  );
   answeredAfter = Date.now() - started;
   assert.match(JSON.stringify(ack.data), /Le lapin se réveille/);
   assert.ok(answeredAfter >= 90, `answered after ${answeredAfter} ms`);
@@ -254,7 +277,12 @@ test('the wake-up toast comes one second after the click, however long the rabbi
   ({ gladys } = await createTestApp({ karotz, options: { answerAfterMs: 5000 } }));
   karotz.online = false;
   started = Date.now();
-  ack = await gladys.fake.widgetAction('karotz', 'wake', {}, { settings: {}, values: {} });
+  ack = await gladys.fake.widgetAction(
+    'karotz',
+    'wake',
+    {},
+    { settings: { rabbit: RABBIT }, values: {} },
+  );
   assert.ok(Date.now() - started < 4000, 'a failure answers before the second');
   assert.doesNotMatch(JSON.stringify(ack), /Le lapin se réveille/);
 });
@@ -265,7 +293,12 @@ test('falling asleep from the widget: "Good night", then Wake up', async () => {
     karotz,
     options: { answerAfterMs: 20 },
   });
-  const ack = await gladys.fake.widgetAction('karotz', 'sleep', {}, { settings: {}, values: {} });
+  const ack = await gladys.fake.widgetAction(
+    'karotz',
+    'sleep',
+    {},
+    { settings: { rabbit: RABBIT }, values: {} },
+  );
   assert.match(JSON.stringify(ack.data), /Bonne nuit, lapin/);
   assert.deepEqual(buttonsOf(await cardOf(gladys)), ['sleep', 'mood', 'time', 'ears_random']);
   await new Promise((resolve) => setTimeout(resolve, 300));
@@ -365,9 +398,19 @@ test('the ears go back where they were after waking up, a mood or the clock', as
   assert.deepEqual(lastEars(), placed);
 
   // A mood and the clock recalibrate the ears too.
-  await gladys.fake.widgetAction('karotz', 'mood', {}, { settings: {}, values: {} });
+  await gladys.fake.widgetAction(
+    'karotz',
+    'mood',
+    {},
+    { settings: { rabbit: RABBIT }, values: {} },
+  );
   await settled();
-  await gladys.fake.widgetAction('karotz', 'time', {}, { settings: {}, values: {} });
+  await gladys.fake.widgetAction(
+    'karotz',
+    'time',
+    {},
+    { settings: { rabbit: RABBIT }, values: {} },
+  );
   await settled();
   assert.equal(karotz.callsTo('ears').length, before + 4);
   assert.deepEqual(lastEars(), placed);
@@ -384,7 +427,12 @@ test('the ears go back where they were after waking up, a mood or the clock', as
 test('the rabbit is told the hour of Gladys, not its own UTC clock', async () => {
   const options = { now: () => new Date(2026, 10, 22, 13, 9) };
   const open = await createTestApp({ options });
-  await open.gladys.fake.widgetAction('karotz', 'time', {}, { settings: {}, values: {} });
+  await open.gladys.fake.widgetAction(
+    'karotz',
+    'time',
+    {},
+    { settings: { rabbit: RABBIT }, values: {} },
+  );
   await open.gladys.fake.sceneAction('say_time', { rabbit: RABBIT });
   assert.deepEqual(
     open.karotz.callsTo('apps/clock').map((call) => call.params.hour),
@@ -606,7 +654,7 @@ test('the camera of the rabbit answers a fresh picture', async () => {
 test('widgets render exactly as sent, awake, asleep and offline', async () => {
   const { gladys, ctx, karotz } = await createTestApp();
   const get = async (key) => {
-    const ack = await gladys.fake.widgetGet(key, { settings: {}, language: 'fr' });
+    const ack = await gladys.fake.widgetGet(key, { settings: { rabbit: RABBIT }, language: 'fr' });
     assert.equal(ack.success, true);
     assert.deepEqual(validateWidgetContent(ack.data.content), [], key);
     return ack.data.content;
@@ -633,12 +681,13 @@ test('widgets render exactly as sent, awake, asleep and offline', async () => {
 test('widget actions answer a toast, also when the rabbit refuses', async () => {
   const { gladys } = await createTestApp();
   const act = (widget, key, values) =>
-    gladys.fake.widgetAction(widget, key, {}, { settings: {}, values });
+    gladys.fake.widgetAction(widget, key, {}, { settings: { rabbit: RABBIT }, values });
 
   let ack = await act('karotz_camera', 'snapshot');
   assert.equal(ack.success, true);
-  const content = (await gladys.fake.widgetGet('karotz_camera', { settings: {}, language: 'en' }))
-    .data.content;
+  const content = (
+    await gladys.fake.widgetGet('karotz_camera', { settings: { rabbit: RABBIT }, language: 'en' })
+  ).data.content;
   assert.deepEqual(validateWidgetContent(content), []);
   const image = content.components.find((c) => c.type === 'image');
   assert.equal((await gladys.fake.widgetGetImage(image.key)).success, true);
@@ -659,9 +708,15 @@ test('the photos widget walks through the pictures stored on the rabbit', async 
   const karotz = createFakeKarotz({ photos: [1, 2, 3].map(snapshotName), snapshots: 3 });
   const { gladys } = await createTestApp({ karotz });
   const get = async () =>
-    (await gladys.fake.widgetGet('karotz_camera', { settings: {}, language: 'fr' })).data.content;
+    (await gladys.fake.widgetGet('karotz_camera', { settings: { rabbit: RABBIT }, language: 'fr' }))
+      .data.content;
   const act = (key) =>
-    gladys.fake.widgetAction('karotz_camera', key, {}, { settings: {}, values: {} });
+    gladys.fake.widgetAction(
+      'karotz_camera',
+      key,
+      {},
+      { settings: { rabbit: RABBIT }, values: {} },
+    );
   const buttons = (content) =>
     content.components.filter((c) => c.type === 'button').map((c) => c.action.key);
   const caption = (content) => content.components.find((c) => c.variant === 'caption').text;
@@ -952,4 +1007,21 @@ test('configuration buttons fail (red) with a message in the language of the use
   await failure('identify', { rabbit: RABBIT }, /n'est plus dans « Adresses des lapins »/);
 
   await failure('test_connection', {}, /Enter the address/);
+});
+
+test('a widget without a rabbit chosen asks for one instead of taking the first', async () => {
+  const { gladys, karotz } = await createTestApp();
+  for (const key of ['karotz', 'karotz_camera']) {
+    for (const settings of [{}, { rabbit: '' }]) {
+      const ack = await gladys.fake.widgetGet(key, { settings, language: 'fr' });
+      assert.equal(ack.success, true, key);
+      const texts = ack.data.content.components.map((c) => c.text?.fr ?? c.text);
+      assert.deepEqual(texts, ['Choisissez un lapin dans les réglages de ce widget.'], key);
+    }
+  }
+  const before = karotz.calls.length;
+  const toast = await gladys.fake.widgetAction('karotz', 'wake', {}, { settings: {}, values: {} });
+  assert.equal(toast.success, true);
+  assert.match(JSON.stringify(toast.data), /Choose a rabbit in the settings/);
+  assert.equal(karotz.calls.length, before, 'nothing sent to a rabbit');
 });

@@ -225,8 +225,8 @@ Sprache, Töne, LED und Ohren warten, bis er wach ist.
   das neueste zuerst: Schaltflächen **Vorheriges** und **Nächstes**, **Foto
   aufnehmen** (sofort angezeigt) und **Fotos löschen**.
 
-Bei mehreren Hasen wählen Sie in den Widget-Einstellungen, welcher angezeigt
-wird.
+Wählen Sie in den Widget-Einstellungen den Hasen, der angezeigt wird: Ohne
+Auswahl fragt das Widget danach, statt einen Hasen standardmäßig anzuzeigen.
 
 ## Grenzen
 

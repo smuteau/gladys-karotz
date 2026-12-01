@@ -10,6 +10,11 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+### Changed
+
+- A dashboard widget without a rabbit chosen in its settings asks for one,
+  instead of showing the first rabbit.
+
 ### Fixed
 
 - "Identify a rabbit" and "Restart a rabbit" without a rabbit chosen in the

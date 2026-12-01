@@ -208,7 +208,8 @@ and the ears wait until it is awake.
   newest first: **Previous** and **Next** buttons, **Take a picture** (shown at
   once) and **Delete pictures**.
 
-With several rabbits, pick which one to show in the widget settings.
+Pick the rabbit to show in the widget settings: without a choice, the widget
+asks for one instead of showing a rabbit by default.
 
 ## Limits
 

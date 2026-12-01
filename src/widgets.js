@@ -5,9 +5,11 @@
 //   - `karotz_camera`: the pictures stored on the rabbit, one at a time, and
 //     buttons to take one or delete them all.
 //
-// Both have one optional setting, `rabbit` (a `"source": "devices"` select):
-// without it the first configured rabbit is shown, which is the right answer
-// for the many homes with a single Karotz.
+// Both have one setting, `rabbit` (a `"source": "devices"` select). Without a
+// rabbit chosen, the card asks for one instead of showing the first rabbit:
+// a widget never acts on a rabbit nobody picked. The setting stays optional
+// in the manifest, or the core would refuse an empty choice itself with a raw
+// English message.
 //
 // The content is declarative and rendered by the core. Check it in the tests
 // with `validateWidgetContent` (test/widgets.test.js).
@@ -47,6 +49,18 @@ const NO_RABBIT = {
       },
     },
   ],
+};
+
+const CHOOSE_A_RABBIT = {
+  en: 'Choose a rabbit in the settings of this widget.',
+  fr: 'Choisissez un lapin dans les réglages de ce widget.',
+  de: 'Wählen Sie in den Einstellungen dieses Widgets einen Hasen aus.',
+  es: 'Elija un conejo en los ajustes de este widget.',
+};
+
+const NO_CHOICE = {
+  ttl_seconds: 60,
+  components: [{ type: 'text', variant: 'body', text: CHOOSE_A_RABBIT }],
 };
 
 function heading(ctx, rabbit) {
@@ -420,6 +434,9 @@ async function runAction(ctx, rabbit, actionKey) {
 // A refused command is an answer for the person in front of the dashboard,
 // not a crash: the toast says why (asleep, unreachable...).
 async function action(ctx, { actionKey, settings }) {
+  if (!settings?.rabbit) {
+    return CHOOSE_A_RABBIT;
+  }
   try {
     return await runAction(ctx, ctx.findRabbit(settings?.rabbit), actionKey);
   } catch (err) {
@@ -433,7 +450,14 @@ async function action(ctx, { actionKey, settings }) {
 function widget(build) {
   return {
     async get(ctx, { settings, language }) {
-      const rabbit = ctx.findRabbit(settings?.rabbit, { optional: true });
+      // Nothing to choose from yet: the configuration comes first.
+      if (!ctx.findRabbit(undefined, { optional: true })) {
+        return NO_RABBIT;
+      }
+      if (!settings?.rabbit) {
+        return NO_CHOICE;
+      }
+      const rabbit = ctx.findRabbit(settings.rabbit, { optional: true });
       return rabbit ? build(ctx, rabbit, language) : NO_RABBIT;
     },
     action,
