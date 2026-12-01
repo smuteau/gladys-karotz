@@ -10,6 +10,12 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+### Fixed
+
+- "Identify a rabbit" and "Restart a rabbit" without a rabbit chosen in the
+  list: the message is now in the language of the user, instead of Gladys'
+  raw "fields.rabbit: required".
+
 ## [1.1.2] - 2026-11-30
 
 ## [1.1.1] - 2026-11-30

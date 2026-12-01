@@ -209,6 +209,24 @@ export function fail(message) {
 
 const join = (messages, lang) => messages.map((message) => message[lang]).join(' — ');
 
+/**
+ * The rabbit picked in the list of a button. The field is not `required` in
+ * the manifest on purpose: the core would then refuse an empty choice itself,
+ * with a raw English "fields.rabbit: required" under the button. Checked here
+ * instead, so the message is in the language of the user.
+ */
+function chosenRabbit(fields) {
+  if (!fields.rabbit) {
+    fail({
+      en: 'Choose a rabbit in the list first.',
+      fr: "Choisissez d'abord un lapin dans la liste.",
+      de: 'Wählen Sie zuerst einen Hasen in der Liste aus.',
+      es: 'Elija primero un conejo en la lista.',
+    });
+  }
+  return fields.rabbit;
+}
+
 export const ACTIONS = {
   async test_connection(ctx) {
     if (ctx.rabbits.length === 0) {
@@ -304,8 +322,9 @@ export const ACTIONS = {
   },
 
   async identify(ctx, fields) {
+    const rabbitId = chosenRabbit(fields);
     try {
-      await commands.identify(ctx, ctx.findRabbit(fields.rabbit));
+      await commands.identify(ctx, ctx.findRabbit(rabbitId));
     } catch (err) {
       fail(commands.describeError(err));
     }
@@ -318,8 +337,9 @@ export const ACTIONS = {
   },
 
   async reboot(ctx, fields) {
+    const rabbitId = chosenRabbit(fields);
     try {
-      await commands.reboot(ctx, ctx.findRabbit(fields.rabbit));
+      await commands.reboot(ctx, ctx.findRabbit(rabbitId));
     } catch (err) {
       fail(commands.describeError(err));
     }

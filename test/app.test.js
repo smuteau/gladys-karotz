@@ -919,6 +919,12 @@ test('configuration buttons fail (red) with a message in the language of the use
   await failure('find_rabbits', { subnet: '8.8.8' }, /192\.168\.1/);
   await failure('find_rabbits', { subnet: '10.9.9' }, /No rabbit answered/);
 
+  // Nothing chosen in the list: the integration answers, in every language,
+  // not the core with a raw "fields.rabbit: required".
+  await failure('identify', {}, /Choisissez d'abord un lapin/);
+  await failure('reboot', {}, /Choose a rabbit in the list first/);
+  assert.equal(karotz.callsTo('reboot').length, 0, 'nothing rebooted without a choice');
+
   // A sleeping rabbit refuses the LED: identify fails.
   karotz.sleeping = true;
   await failure('identify', { rabbit: RABBIT }, /Le lapin dort/);
