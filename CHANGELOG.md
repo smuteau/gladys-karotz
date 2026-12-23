@@ -10,6 +10,12 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+### Security
+
+- `ws`, the library behind the connection to Gladys, moves to 8.23.2: the
+  versions before 8.23.0 could be made to use up the memory
+  (CVE-2026-140009).
+
 ## [1.1.3] - 2026-12-01
 
 ### Changed
