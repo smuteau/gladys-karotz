@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.4] - 2026-12-23
+
 ### Security
 
 - `ws`, the library behind the connection to Gladys, moves to 8.23.2: the
@@ -193,7 +195,8 @@ speak (its own voice)`, and says where to find the voice of Gladys: the
   integration now reads `/cgi-bin/get_version`, with the version of the
   system.
 
-[Unreleased]: https://github.com/smuteau/gladys-karotz/compare/v1.1.3...HEAD
+[Unreleased]: https://github.com/smuteau/gladys-karotz/compare/v1.1.4...HEAD
+[1.1.4]: https://github.com/smuteau/gladys-karotz/compare/v1.1.3...v1.1.4
 [1.1.3]: https://github.com/smuteau/gladys-karotz/compare/v1.1.2...v1.1.3
 [1.1.2]: https://github.com/smuteau/gladys-karotz/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/smuteau/gladys-karotz/compare/v1.1.0...v1.1.1
