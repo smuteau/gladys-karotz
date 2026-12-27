@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import { DEFAULT_CONFIG, normalizeConfig, parseHosts, parsePasswords } from '../src/config.js';
 import { ERROR_KINDS, createKarotzClient, parseAnswer, toHexColor } from '../src/karotz/client.js';
 import { SYSTEMS, firmwareLabel, parseStatus } from '../src/rabbits.js';
+import { photoDate } from '../src/photos.js';
 import { findLocalSubnets, parseSubnet, scanSubnet, subnetsOf } from '../src/actions.js';
 import { createFakeKarotz } from './helpers/fakeKarotz.js';
 
@@ -326,4 +327,17 @@ test('the local network is deduced from the neighbours Gladys hears', async () =
   assert.deepEqual(await findLocalSubnets(ctx), ['10.0.0']);
   ctx = { rabbits: [], logger, gladys: { scanNetwork: refused } };
   assert.deepEqual(await findLocalSubnets(ctx), []);
+});
+
+test('the date of a picture reuses one formatter per locale', (t) => {
+  const french = photoDate('snapshot_2026_11_21_17_00_10.jpg', 'fr-FR');
+  const german = photoDate('snapshot_2026_11_21_17_00_10.jpg', 'de-DE');
+  assert.equal(french, '21/11/2026 17:00:10');
+  assert.notEqual(german, french);
+
+  const created = t.mock.method(Intl, 'DateTimeFormat');
+  assert.equal(photoDate('snapshot_2026_11_21_17_00_10.jpg', 'fr-FR'), french);
+  assert.equal(photoDate('snapshot_2026_11_21_17_00_10.jpg', 'de-DE'), german);
+  assert.equal(photoDate('snapshot_2026_11_22_08_05_00.jpg', 'fr-FR'), '22/11/2026 08:05:00');
+  assert.equal(created.mock.callCount(), 0);
 });

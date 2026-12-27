@@ -41,17 +41,31 @@ export function parsePhotoKey(key) {
   return { rabbitId: match[1], filename: `snapshot_${y}_${mo}_${d}_${h}_${mi}_${s}.jpg` };
 }
 
+// One formatter per locale, kept: each new Intl.DateTimeFormat holds about
+// 25 KB outside the JavaScript heap, which Node is slow to give back.
+const dateFormatters = new Map();
+
+function dateFormatter(locale) {
+  if (!dateFormatters.has(locale)) {
+    dateFormatters.set(
+      locale,
+      new Intl.DateTimeFormat(locale, {
+        dateStyle: 'short',
+        timeStyle: 'medium',
+        timeZone: 'UTC',
+      }),
+    );
+  }
+  return dateFormatters.get(locale);
+}
+
 /**
  * When the picture was taken, as the rabbit's clock wrote it in the name,
  * formatted for `locale` without any time zone shift.
  */
 export function photoDate(filename, locale) {
   const [y, mo, d, h, mi, s] = filename.match(PHOTO_NAME).slice(1).map(Number);
-  return new Intl.DateTimeFormat(locale, {
-    dateStyle: 'short',
-    timeStyle: 'medium',
-    timeZone: 'UTC',
-  }).format(new Date(Date.UTC(y, mo - 1, d, h, mi, s)));
+  return dateFormatter(locale).format(new Date(Date.UTC(y, mo - 1, d, h, mi, s)));
 }
 
 /** The pictures on the rabbit, oldest first; also kept on the rabbit. */

@@ -10,6 +10,11 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+### Fixed
+
+- Memory growth: the photos widget no longer creates a new date formatter each
+  time it is refreshed.
+
 ## [1.1.4] - 2026-12-23
 
 ### Security
