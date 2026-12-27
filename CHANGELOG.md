@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.5] - 2026-12-27
+
 ### Fixed
 
 - Memory growth: the photos widget no longer creates a new date formatter each
@@ -200,7 +202,8 @@ speak (its own voice)`, and says where to find the voice of Gladys: the
   integration now reads `/cgi-bin/get_version`, with the version of the
   system.
 
-[Unreleased]: https://github.com/smuteau/gladys-karotz/compare/v1.1.4...HEAD
+[Unreleased]: https://github.com/smuteau/gladys-karotz/compare/v1.1.5...HEAD
+[1.1.5]: https://github.com/smuteau/gladys-karotz/compare/v1.1.4...v1.1.5
 [1.1.4]: https://github.com/smuteau/gladys-karotz/compare/v1.1.3...v1.1.4
 [1.1.3]: https://github.com/smuteau/gladys-karotz/compare/v1.1.2...v1.1.3
 [1.1.2]: https://github.com/smuteau/gladys-karotz/compare/v1.1.1...v1.1.2
